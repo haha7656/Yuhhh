@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"/>
   <link href="https://fonts.googleapis.com/css2?family=Flow+Rounded&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-  
+
   <!-- Icons -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
@@ -42,58 +42,132 @@
   <link rel="manifest" href="/site.webmanifest"/>
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"/>
 
-  <!-- CSS -->
-  <link rel="preconnect" href="/" crossorigin="anonymous"/>
-  <link rel="preload" href="/_next/static/css/63aa63d39a69bf11.css" as="style"/>
-  <link rel="stylesheet" href="/_next/static/css/63aa63d39a69bf11.css"/>
-  <link rel="preload" href="/_next/static/css/e75b1a090af532bb.css" as="style"/>
-  <link rel="stylesheet" href="/_next/static/css/e75b1a090af532bb.css"/>
-  
-  <!-- Scripts -->
-  <script defer nomodule src="/_next/static/chunks/polyfills-42372ed130431b0a.js"></script>
-  <script src="/_next/static/chunks/webpack-ccb26509b98dd4ce.js" defer></script>
-  <script src="/_next/static/chunks/framework-759d6e48d58e42dd.js" defer></script>
-  <script src="/_next/static/chunks/main-6ef91ca7d3d038e5.js" defer></script>
-  <script src="/_next/static/chunks/pages/_app-d8230a5835b12763.js" defer></script>
-  <script src="/_next/static/chunks/953-405b00a8f7ecab54.js" defer></script>
-  <script src="/_next/static/chunks/912-e800df358d42fe29.js" defer></script>
-  <script src="/_next/static/chunks/479-8ec3d8de70ebf1ea.js" defer></script>
-  <script src="/_next/static/chunks/pages/index-7e99e85035c0b944.js" defer></script>
-  <script src="/_next/static/i26-6vBu9SlvnvMkJxpjk/_buildManifest.js" defer></script>
-  <script src="/_next/static/i26-6vBu9SlvnvMkJxpjk/_ssgManifest.js" defer></script>
+  <!-- Embedded CSS -->
+  <style>
+    :root {
+      --navigation-height-mobile: 60px;
+      --navigation-height: 80px;
+      --pageBg: #f5f5f5;
+      --heroBannerBG: #e0f7fa;
+      --screenTwoBg: #ffffff;
+      --screenTwoBgLg: #f0f0f0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--pageBg);
+      color: #000;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: rgba(255,255,255,0.9);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      height: var(--navigation-height-mobile);
+      padding: 0 20px;
+    }
+
+    header img {
+      height: 50px;
+      width: auto;
+    }
+
+    main {
+      margin-top: var(--navigation-height-mobile);
+      background: var(--heroBannerBG);
+      text-align: center;
+      padding: 100px 20px 50px 20px;
+    }
+
+    main h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    main span {
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .bg-screenTwoBg, .bg-screenTwoBgLg {
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+
+    .pt-16 { padding-top: 4rem; }
+    .pb-16 { padding-bottom: 4rem; }
+
+    .text-center { text-align: center; }
+
+    h2.title {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .text-size34 { font-size: 2.125rem; }
+    .text-size50 { font-size: 3rem; }
+    .lg\:text-size50 { font-size: 3rem; }
+
+    .text-black { color: #000; }
+    .text-black\/90 { color: rgba(0,0,0,0.9); }
+    .text-black\/95 { color: rgba(0,0,0,0.95); }
+
+    .font-extrabold { font-weight: 800; }
+    .font-normal { font-weight: 400; }
+
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mt-4 { margin-top: 1rem; }
+
+    .bg-transparent-white {
+      background-color: rgba(255,255,255,0.8);
+    }
+
+    /* Simple responsive adjustments */
+    @media(min-width: 768px) {
+      header { height: var(--navigation-height); }
+      main h1 { font-size: 3.5rem; }
+      main span { font-size: 1.5rem; }
+    }
+  </style>
 </head>
 <body>
   <div id="__next">
-    <div id="home" class="bg-pageBg/90 overflow-x-hidden">
-      <header class="fixed top-0 left-0 right-0 bg-transparent-white z-[200]">
-        <div class="h-[var(--navigation-height-mobile)] flex items-center z-10 relative lg:h-[var(--navigation-height)] lg:overflow-hidden">
-          <a href="/"><img alt="SlimTrix Development logo" loading="lazy" width="68" height="50" decoding="async" style="color:transparent" src="/_next/static/media/bigGames.66f7ea84.svg"/></a>
-          <!-- Navigation and other content remains the same -->
-        </div>
+    <header>
+      <a href="/"><img alt="SlimTrix Development logo" loading="lazy" src="/_next/static/media/bigGames.66f7ea84.svg"/></a>
+    </header>
+
+    <main>
+      <h1>In-game Merch Titanics now live! 🎉</h1>
+      <span>Shop in-game to receive exclusive in-game DLC rewards. <a href="https://shop.biggames.io/faq">Learn more.</a></span>
+    </main>
+
+    <div class="bg-screenTwoBg lg:bg-screenTwoBgLg px-4 pt-16">
+      <header class="text-center">
+        <h2 class="title text-black">Some SlimTrix Numbers</h2>
+        <p class="text-black/90 mt-2">Ever wonder why we&#x27;re called SlimTrix Development?</p>
       </header>
+    </div>
 
-      <main class="relative bg-heroBannerBG mt-[var(--navigation-height-mobile)] lg:mt-[var(--navigation-height)] bg-white">
-        <h1 class="md:text-6xl text-black text-4xl font-bold mb-1">In-game Merch Titanics now live! 🎉</h1>
-        <span class="md:text-xl text-lg text-black/95 font-normal mt-2 mb-2">Shop in-game to receive exclusive in-game DLC rewards. <a class="text-blue-500" href="https://shop.biggames.io/faq">Learn more.</a></span>
-        <!-- The rest of the hero section -->
-      </main>
-
-      <div class="md:py-40 pt-16 bg-screenTwoBg lg:bg-screenTwoBgLg bg-no-repeat bg-cover transform px-4">
-        <header class="leading-6 relative">
-          <h2 class="title text-black text-size34 lg:text-size50">Some SlimTrix Numbers</h2>
-          <p class="text-center text-black/90 lg:text-size22 mt-2 lg:mt-4">Ever wonder why we&#x27;re called SlimTrix Development?</p>
-        </header>
-      </div>
-
-      <!-- Games section -->
-      <span id="ourgames" class="relative"></span>
-      <div class="px-4">
-        <header class="leading-6 text-center font-extrabold text-black relative pt-14">
-          <h2 class="text-size34 lg:text-size50">Our Games</h2>
-          <p class="text-black/90 font-normal lg:text-size22 mt-2 lg:mt-4 mb-6">Check out our ever expanding library of games here.</p>
-        </header>
-        <!-- Games cards remain unchanged -->
-      </div>
+    <div class="px-4 pt-16">
+      <header class="text-center font-extrabold">
+        <h2 class="text-size34 lg:text-size50">Our Games</h2>
+        <p class="text-black/90 font-normal mt-2 mb-6">Check out our ever expanding library of games here.</p>
+      </header>
     </div>
   </div>
 </body>
